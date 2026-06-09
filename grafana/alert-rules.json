@@ -1,0 +1,251 @@
+{
+  "folderUid": "<YOUR_FOLDER_UID>",
+  "interval": 60,
+  "title": "Clever Devices Demo",
+  "rules": [
+    {
+      "uid": "cd-vt-feed-stopped",
+      "title": "SP Trans - Vehicle Telemetry Feed Stopped",
+      "condition": "C",
+      "data": [
+        {
+          "refId": "A",
+          "datasourceUid": "grafanacloud-prom",
+          "queryType": "",
+          "relativeTimeRange": { "from": 600, "to": 0 },
+          "model": {
+            "refId": "A",
+            "expr": "vector(0)",
+            "instant": true,
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        },
+        {
+          "refId": "C",
+          "datasourceUid": "__expr__",
+          "queryType": "",
+          "relativeTimeRange": { "from": 0, "to": 0 },
+          "model": {
+            "refId": "C",
+            "type": "threshold",
+            "expression": "A",
+            "conditions": [
+              {
+                "evaluator": { "type": "lt", "params": [1] },
+                "operator": { "type": "and" },
+                "query": { "params": ["A"] },
+                "reducer": { "type": "last" }
+              }
+            ],
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        }
+      ],
+      "execErrState": "Alerting",
+      "noDataState": "OK",
+      "for": "0s",
+      "isPaused": false,
+      "labels": {
+        "alertname": "VehicleTelemetryFeedStopped",
+        "customer": "SP Trans",
+        "service": "Vehicle Telemetry",
+        "severity": "critical",
+        "environment": "production",
+        "team": "tac"
+      },
+      "annotations": {
+        "summary": "Vehicle telemetry ingest pipeline has not received messages in 5 minutes",
+        "metric_value": "0 messages/sec (expected >50/sec)",
+        "dashboard_url": "https://<YOUR_STACK>.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry",
+        "runbook_url": "https://docs.cleverdevices.com/runbooks/vehicle-telemetry-feed",
+        "recommended_action": "Check Kafka consumer lag and verify on-bus device connectivity"
+      },
+      "ruleGroup": "Clever Devices Demo"
+    },
+    {
+      "uid": "cd-vt-api-error",
+      "title": "SP Trans - Vehicle Telemetry API Error Rate",
+      "condition": "C",
+      "data": [
+        {
+          "refId": "A",
+          "datasourceUid": "grafanacloud-prom",
+          "queryType": "",
+          "relativeTimeRange": { "from": 600, "to": 0 },
+          "model": {
+            "refId": "A",
+            "expr": "vector(18)",
+            "instant": true,
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        },
+        {
+          "refId": "C",
+          "datasourceUid": "__expr__",
+          "queryType": "",
+          "relativeTimeRange": { "from": 0, "to": 0 },
+          "model": {
+            "refId": "C",
+            "type": "threshold",
+            "expression": "A",
+            "conditions": [
+              {
+                "evaluator": { "type": "gt", "params": [5] },
+                "operator": { "type": "and" },
+                "query": { "params": ["A"] },
+                "reducer": { "type": "last" }
+              }
+            ],
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        }
+      ],
+      "execErrState": "Alerting",
+      "noDataState": "OK",
+      "for": "0s",
+      "isPaused": false,
+      "labels": {
+        "alertname": "VehicleTelemetryAPIErrorRate",
+        "customer": "SP Trans",
+        "service": "Vehicle Telemetry",
+        "severity": "critical",
+        "environment": "production",
+        "team": "tac"
+      },
+      "annotations": {
+        "summary": "Vehicle Telemetry API error rate is 18% (threshold 5%)",
+        "metric_value": "18% errors over 5m window",
+        "dashboard_url": "https://<YOUR_STACK>.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry",
+        "runbook_url": "https://docs.cleverdevices.com/runbooks/api-error-rate",
+        "recommended_action": "Inspect upstream auth service; consider restarting telemetry-api deployment"
+      },
+      "ruleGroup": "Clever Devices Demo"
+    },
+    {
+      "uid": "cd-vt-latency-slo",
+      "title": "SP Trans - Vehicle Telemetry Latency SLO Burn",
+      "condition": "C",
+      "data": [
+        {
+          "refId": "A",
+          "datasourceUid": "grafanacloud-prom",
+          "queryType": "",
+          "relativeTimeRange": { "from": 600, "to": 0 },
+          "model": {
+            "refId": "A",
+            "expr": "vector(0.85)",
+            "instant": true,
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        },
+        {
+          "refId": "C",
+          "datasourceUid": "__expr__",
+          "queryType": "",
+          "relativeTimeRange": { "from": 0, "to": 0 },
+          "model": {
+            "refId": "C",
+            "type": "threshold",
+            "expression": "A",
+            "conditions": [
+              {
+                "evaluator": { "type": "gt", "params": [0.1] },
+                "operator": { "type": "and" },
+                "query": { "params": ["A"] },
+                "reducer": { "type": "last" }
+              }
+            ],
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        }
+      ],
+      "execErrState": "Alerting",
+      "noDataState": "OK",
+      "for": "0s",
+      "isPaused": false,
+      "labels": {
+        "alertname": "VehicleTelemetryLatencySLOBurn",
+        "customer": "SP Trans",
+        "service": "Vehicle Telemetry",
+        "severity": "critical",
+        "environment": "production",
+        "team": "tac"
+      },
+      "annotations": {
+        "summary": "Vehicle Telemetry SLO error budget burning at 8.5x rate",
+        "metric_value": "p95 latency 2.4s (SLO target 500ms)",
+        "dashboard_url": "https://<YOUR_STACK>.grafana.net/d/clever-vt-slo/sp-trans-vehicle-telemetry-slo",
+        "runbook_url": "https://docs.cleverdevices.com/runbooks/slo-burn",
+        "recommended_action": "Likely correlated with elevated API error rate - investigate together"
+      },
+      "ruleGroup": "Clever Devices Demo"
+    },
+    {
+      "uid": "cd-cm-pid-latency",
+      "title": "LA Metro - Passenger Info Display Latency",
+      "condition": "C",
+      "data": [
+        {
+          "refId": "A",
+          "datasourceUid": "grafanacloud-prom",
+          "queryType": "",
+          "relativeTimeRange": { "from": 600, "to": 0 },
+          "model": {
+            "refId": "A",
+            "expr": "vector(1200)",
+            "instant": true,
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        },
+        {
+          "refId": "C",
+          "datasourceUid": "__expr__",
+          "queryType": "",
+          "relativeTimeRange": { "from": 0, "to": 0 },
+          "model": {
+            "refId": "C",
+            "type": "threshold",
+            "expression": "A",
+            "conditions": [
+              {
+                "evaluator": { "type": "gt", "params": [800] },
+                "operator": { "type": "and" },
+                "query": { "params": ["A"] },
+                "reducer": { "type": "last" }
+              }
+            ],
+            "intervalMs": 1000,
+            "maxDataPoints": 43200
+          }
+        }
+      ],
+      "execErrState": "Alerting",
+      "noDataState": "OK",
+      "for": "0s",
+      "isPaused": false,
+      "labels": {
+        "alertname": "PassengerInfoDisplayLatency",
+        "customer": "LA Metro",
+        "service": "Passenger Info Display",
+        "severity": "warning",
+        "environment": "production",
+        "team": "tac"
+      },
+      "annotations": {
+        "summary": "Passenger Info Display API p95 latency exceeds 800ms",
+        "metric_value": "p95 = 1.2s over last 10m",
+        "dashboard_url": "https://<YOUR_STACK>.grafana.net/d/clever-pid/la-metro-pid",
+        "runbook_url": "https://docs.cleverdevices.com/runbooks/pid-latency",
+        "recommended_action": "Check CDN cache hit rate and origin response time"
+      },
+      "ruleGroup": "Clever Devices Demo"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Salesforce CLI outputs
+.sf/
+.sfdx/
+force-app/
+
+# Local secrets (in case anyone accidentally drops one)
+*.token
+*.key
+.env
+.env.local
