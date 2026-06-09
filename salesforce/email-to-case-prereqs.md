@@ -40,7 +40,7 @@ When a Grafana email arrives, Salesforce automatically sets:
 
 | Field | Source | Example |
 |---|---|---|
-| **Subject** | Email subject | `[FIRING] SP Trans | Vehicle Telemetry | critical | ...` |
+| **Subject** | Email subject | `[FIRING] Tenant Alpha | Vehicle Telemetry | critical | ...` |
 | **Description** | Email body | The full templated body |
 | **Web Email** | Sender address | `grafana@your-stack.grafana.net` |
 | **Web Name** | Sender display name | `Grafana` |

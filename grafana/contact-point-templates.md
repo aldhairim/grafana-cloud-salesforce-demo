@@ -15,7 +15,7 @@ These are the Subject and Message templates you'll paste into the Grafana email 
 When a group of alerts fires, the subject becomes:
 
 ```
-[FIRING] SP Trans | Vehicle Telemetry | critical | Vehicle Telemetry API error rate is 18% (threshold 5%)
+[FIRING] Tenant Alpha | Vehicle Telemetry | critical | Vehicle Telemetry API error rate is 18% (threshold 5%)
 ```
 
 ### Why this format
@@ -55,7 +55,7 @@ Summary: {{ .Annotations.summary }}
 ### What it produces
 
 ```
-Customer: SP Trans
+Customer: Tenant Alpha
 Service: Vehicle Telemetry
 Severity: critical
 Environment: production
@@ -67,8 +67,8 @@ Alerts firing: 3
 Alert: VehicleTelemetryFeedStopped
 Summary: Vehicle telemetry ingest pipeline has not received messages in 5 minutes
 Metric value: 0 messages/sec (expected >50/sec)
-Dashboard: https://your-stack.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry
-Runbook: https://docs.cleverdevices.com/runbooks/vehicle-telemetry-feed
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry/tenant-alpha-telemetry
+Runbook: https://docs.example.com/runbooks/vehicle-telemetry-feed
 Recommended action: Check Kafka consumer lag and verify on-bus device connectivity
 Started at: 2026-06-09 05:19:00 +0000 UTC
 

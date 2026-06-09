@@ -1,8 +1,8 @@
 # Overview — Why This Project Exists
 
-## The Clever Devices situation
+## The Acme Corp situation
 
-Clever Devices runs a Technical Assistance Center (TAC) that supports transit agencies and other customers. When something goes wrong, the TAC needs to know about it, decide what to do, and act on it — fast.
+Acme Corp runs a Technical Assistance Center (TAC) that supports transit agencies and other customers. When something goes wrong, the TAC needs to know about it, decide what to do, and act on it — fast.
 
 Today, alerts from monitoring tools like LogicMonitor arrive at Salesforce as **emails**. Salesforce's **Email-to-Case** feature automatically turns each email into a Case. Existing Salesforce workflows then route the case to the right TAC engineer, set priority, and trigger any escalation logic.
 
@@ -31,7 +31,7 @@ Most current alerts are infrastructure-focused:
 
 These tell you a machine is unhealthy. They don't tell you a **customer's experience** is degrading. The TAC team wants alerts like:
 
-- "SP Trans vehicle telemetry feed has stopped processing"
+- "Tenant Alpha vehicle telemetry feed has stopped processing"
 - "Customer API error rate above threshold"
 - "Customer configuration drift detected"
 - "Daily data feed missing required fields"
@@ -63,7 +63,7 @@ Grafana Cloud sits next to (or replaces) LogicMonitor and feeds the **same Sales
 Grafana hands Salesforce a machine-parseable email subject like:
 
 ```
-[FIRING] SP Trans | Vehicle Telemetry | critical | ...
+[FIRING] Tenant Alpha | Vehicle Telemetry | critical | ...
 ```
 
 Salesforce's existing workflows — the same ones already running for LogicMonitor — can parse the customer, service, and severity out of that subject and decide what to do with it.

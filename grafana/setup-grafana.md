@@ -14,7 +14,7 @@ This walkthrough configures the Grafana side of the demo. You'll create a folder
 
 1. In Grafana, left nav → **Alerts & IRM → Alerting → Alert rules**
 2. Top right → **+ New folder**
-3. Name it `Clever Devices` (or anything you'd like) → **Create**
+3. Name it `Acme Corp` (or anything you'd like) → **Create**
 
 Note the folder UID — you'll need it if you're importing rules via the API.
 
@@ -68,7 +68,7 @@ Note the folder UID — you'll need it if you're importing rules via the API.
 
 ## 4. Create the alert rules
 
-For each rule in `alert-rules.json`, create one alert rule in the **Clever Devices** folder.
+For each rule in `alert-rules.json`, create one alert rule in the **Acme Corp** folder.
 
 You have two options:
 
@@ -76,17 +76,17 @@ You have two options:
 
 For each of the 4 rules:
 
-1. **Alert rules** → **Clever Devices** folder → **+ New alert rule**
-2. **Name**: e.g. `SP Trans - Vehicle Telemetry Feed Stopped`
+1. **Alert rules** → **Acme Corp** folder → **+ New alert rule**
+2. **Name**: e.g. `Tenant Alpha - Vehicle Telemetry Feed Stopped`
 3. **Define query and alert condition**:
    - **A**: data source = Prometheus, expression = `vector(0)` (for the feed-stopped rule; see the JSON for other rules' values)
    - **C** (threshold): `WHEN last() OF A IS BELOW 1` (or your rule's condition)
 4. **Set alert evaluation behavior**:
-   - **Folder**: Clever Devices
-   - **Evaluation group**: `Clever Devices Demo` (60s interval)
+   - **Folder**: Acme Corp
+   - **Evaluation group**: `Acme Corp Demo` (60s interval)
    - **For**: `0s`
 5. **Labels**:
-   - `customer`: SP Trans (or LA Metro for rule 4)
+   - `customer`: Tenant Alpha (or Tenant Beta for rule 4)
    - `service`: Vehicle Telemetry (or Passenger Info Display)
    - `severity`: critical (or warning)
    - `environment`: production
@@ -125,10 +125,10 @@ curl -X PUT \
 
 ## 5. Verify it works
 
-1. Within ~1 minute, all 4 rules should show as **Firing** in the Clever Devices folder
+1. Within ~1 minute, all 4 rules should show as **Firing** in the Acme Corp folder
 2. Within another 1–2 minutes (group wait), you should see **2 cases** appear in Salesforce:
-   - SP Trans / Vehicle Telemetry / critical (3 alerts grouped into 1 case)
-   - LA Metro / Passenger Info Display / warning (1 alert, 1 case)
+   - Tenant Alpha / Vehicle Telemetry / critical (3 alerts grouped into 1 case)
+   - Tenant Beta / Passenger Info Display / warning (1 alert, 1 case)
 
 If you don't see cases:
 - Check the contact point — click **Test** to send a manual test email

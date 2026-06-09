@@ -7,7 +7,7 @@ This Flow watches every new Case, looks at the Subject line, and sets `Priority`
 When Grafana sends an email with a subject like:
 
 ```
-[FIRING] SP Trans | Vehicle Telemetry | critical | ...
+[FIRING] Tenant Alpha | Vehicle Telemetry | critical | ...
 ```
 
 Salesforce parses the severity out of the subject and sets `Priority = High`.
@@ -127,8 +127,8 @@ If a case ever arrives without `| critical |` or `| warning |` in the subject, t
 1. Trigger a Grafana alert (pause then unpause a rule, or wait for an existing alert to re-fire)
 2. Wait ~2 minutes for the Salesforce case to appear
 3. Open the new case — check the **Priority** field:
-   - SP Trans cases (subject contains `| critical |`) → **High** ✅
-   - LA Metro case (subject contains `| warning |`) → **Medium** ✅
+   - Tenant Alpha cases (subject contains `| critical |`) → **High** ✅
+   - Tenant Beta case (subject contains `| warning |`) → **Medium** ✅
 
 If Priority is still defaulting to Medium for critical cases:
 

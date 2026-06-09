@@ -41,12 +41,12 @@ Application / Infrastructure / Logs / Traces
 
 ### Grafana alert rules
 
-These are the conditions Grafana watches for. For the demo, we created 4 rules in a folder called `Clever Devices`:
+These are the conditions Grafana watches for. For the demo, we created 4 rules in a folder called `Acme Corp`:
 
-1. **SP Trans - Vehicle Telemetry Feed Stopped** — ingest pipeline silent for 5+ minutes
-2. **SP Trans - Vehicle Telemetry API Error Rate** — error rate > 5%
-3. **SP Trans - Vehicle Telemetry Latency SLO Burn** — SLO burning faster than budget
-4. **LA Metro - Passenger Info Display Latency** — p95 latency > 800ms
+1. **Tenant Alpha - Vehicle Telemetry Feed Stopped** — ingest pipeline silent for 5+ minutes
+2. **Tenant Alpha - Vehicle Telemetry API Error Rate** — error rate > 5%
+3. **Tenant Alpha - Vehicle Telemetry Latency SLO Burn** — SLO burning faster than budget
+4. **Tenant Beta - Passenger Info Display Latency** — p95 latency > 800ms
 
 Each rule has rich **labels** (customer, service, severity, environment, team) and rich **annotations** (summary, metric_value, dashboard_url, runbook_url, recommended_action). The labels drive routing; the annotations populate the case body.
 

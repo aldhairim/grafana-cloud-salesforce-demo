@@ -4,13 +4,13 @@ These are sample Cases that get created when the demo runs. Use these as referen
 
 ---
 
-## Case A — SP Trans / Vehicle Telemetry / Critical (3 grouped alerts)
+## Case A — Tenant Alpha / Vehicle Telemetry / Critical (3 grouped alerts)
 
 ### Case fields
 
 | Field | Value |
 |---|---|
-| **Subject** | `[FIRING] SP Trans | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes` |
+| **Subject** | `[FIRING] Tenant Alpha | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes` |
 | **Status** | New |
 | **Priority** | **High** (set by Flow from `| critical |` in subject) |
 | **Case Origin** | Email |
@@ -21,7 +21,7 @@ These are sample Cases that get created when the demo runs. Use these as referen
 ### Case Description (body)
 
 ```
-Customer: SP Trans
+Customer: Tenant Alpha
 Service: Vehicle Telemetry
 Severity: critical
 Environment: production
@@ -33,24 +33,24 @@ Alerts firing: 3
 Alert: VehicleTelemetryFeedStopped
 Summary: Vehicle telemetry ingest pipeline has not received messages in 5 minutes
 Metric value: 0 messages/sec (expected >50/sec)
-Dashboard: https://your-stack.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry
-Runbook: https://docs.cleverdevices.com/runbooks/vehicle-telemetry-feed
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry/tenant-alpha-telemetry
+Runbook: https://docs.example.com/runbooks/vehicle-telemetry-feed
 Recommended action: Check Kafka consumer lag and verify on-bus device connectivity
 Started at: 2026-06-09 05:19:00 +0000 UTC
 
 Alert: VehicleTelemetryAPIErrorRate
 Summary: Vehicle Telemetry API error rate is 18% (threshold 5%)
 Metric value: 18% errors over 5m window
-Dashboard: https://your-stack.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry
-Runbook: https://docs.cleverdevices.com/runbooks/api-error-rate
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry/tenant-alpha-telemetry
+Runbook: https://docs.example.com/runbooks/api-error-rate
 Recommended action: Inspect upstream auth service; consider restarting telemetry-api deployment
 Started at: 2026-06-09 05:19:00 +0000 UTC
 
 Alert: VehicleTelemetryLatencySLOBurn
 Summary: Vehicle Telemetry SLO error budget burning at 8.5x rate
 Metric value: p95 latency 2.4s (SLO target 500ms)
-Dashboard: https://your-stack.grafana.net/d/clever-vt-slo/sp-trans-vehicle-telemetry-slo
-Runbook: https://docs.cleverdevices.com/runbooks/slo-burn
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry-slo/tenant-alpha-telemetry-slo
+Runbook: https://docs.example.com/runbooks/slo-burn
 Recommended action: Likely correlated with elevated API error rate - investigate together
 Started at: 2026-06-09 05:19:00 +0000 UTC
 
@@ -60,7 +60,7 @@ Started at: 2026-06-09 05:19:00 +0000 UTC
 ### Why this is one Case (not three)
 
 All three alerts have the same `customer + service + severity` labels:
-- customer: SP Trans
+- customer: Tenant Alpha
 - service: Vehicle Telemetry
 - severity: critical
 
@@ -70,13 +70,13 @@ If your TAC engineer were getting these from LogicMonitor today, they'd likely s
 
 ---
 
-## Case B — LA Metro / Passenger Info Display / Warning (1 alert)
+## Case B — Tenant Beta / Passenger Info Display / Warning (1 alert)
 
 ### Case fields
 
 | Field | Value |
 |---|---|
-| **Subject** | `[FIRING] LA Metro | Passenger Info Display | warning | Passenger Info Display API p95 latency exceeds 800ms` |
+| **Subject** | `[FIRING] Tenant Beta | Passenger Info Display | warning | Passenger Info Display API p95 latency exceeds 800ms` |
 | **Status** | New |
 | **Priority** | **Medium** (set by Flow from `| warning |` in subject) |
 | **Case Origin** | Email |
@@ -86,7 +86,7 @@ If your TAC engineer were getting these from LogicMonitor today, they'd likely s
 ### Case Description (body)
 
 ```
-Customer: LA Metro
+Customer: Tenant Beta
 Service: Passenger Info Display
 Severity: warning
 Environment: production
@@ -98,8 +98,8 @@ Alerts firing: 1
 Alert: PassengerInfoDisplayLatency
 Summary: Passenger Info Display API p95 latency exceeds 800ms
 Metric value: p95 = 1.2s over last 10m
-Dashboard: https://your-stack.grafana.net/d/clever-pid/la-metro-pid
-Runbook: https://docs.cleverdevices.com/runbooks/pid-latency
+Dashboard: https://your-stack.grafana.net/d/tenant-beta-portal/tenant-beta-portal
+Runbook: https://docs.example.com/runbooks/pid-latency
 Recommended action: Check CDN cache hit rate and origin response time
 Started at: 2026-06-09 05:19:00 +0000 UTC
 
@@ -108,7 +108,7 @@ Started at: 2026-06-09 05:19:00 +0000 UTC
 
 ### Why this is a separate Case
 
-LA Metro is a different customer and the severity is `warning` not `critical`. So the grouping key (customer + service + severity) is different from the SP Trans alerts. Different group → different email → different Case.
+Tenant Beta is a different customer and the severity is `warning` not `critical`. So the grouping key (customer + service + severity) is different from the Tenant Alpha alerts. Different group → different email → different Case.
 
 This also demonstrates how Grafana **preserves severity** end-to-end. The Salesforce Flow saw `| warning |` in the subject and set Priority to **Medium** instead of **High** — the existing Salesforce prioritization logic stays in control.
 
@@ -121,7 +121,7 @@ When an alert clears, Grafana sends a resolved notification. If Salesforce Email
 Sample resolved subject:
 
 ```
-[RESOLVED] SP Trans | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes
+[RESOLVED] Tenant Alpha | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes
 ```
 
 The body shows `Status: resolved` and `Alerts firing: 0`.
@@ -138,6 +138,6 @@ Salesforce can extract data from the subject using formulas. For example, to get
 MID(Subject, FIND("] ", Subject) + 2, FIND(" |", Subject) - FIND("] ", Subject) - 2)
 ```
 
-This pulls everything between `] ` (after the status) and the first `|`. So `[FIRING] SP Trans | ...` yields `SP Trans`.
+This pulls everything between `] ` (after the status) and the first `|`. So `[FIRING] Tenant Alpha | ...` yields `Tenant Alpha`.
 
 Similar patterns extract service, severity, and summary. See `../docs/customization.md` for the full list of formulas if you want to populate custom Salesforce fields from Grafana labels.

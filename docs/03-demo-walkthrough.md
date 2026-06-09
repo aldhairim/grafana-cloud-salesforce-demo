@@ -4,7 +4,7 @@ This document walks through what happens when the demo is running and the alerts
 
 ## The setup
 
-- **4 alert rules** in the `Clever Devices` folder, all firing at once
+- **4 alert rules** in the `Acme Corp` folder, all firing at once
 - **1 notification policy** routing any alert with a `customer` label to Salesforce
 - **1 email contact point** sending to Salesforce Email-to-Case
 - **1 Salesforce Flow** mapping subject severity to Case Priority
@@ -20,7 +20,7 @@ Each rule's query evaluates. The conditions are designed to always evaluate as "
 | Vehicle Telemetry Feed Stopped | Query returns 0 (< threshold of 1 = firing) |
 | Vehicle Telemetry API Error Rate | Query returns 18 (> threshold of 5 = firing) |
 | Vehicle Telemetry Latency SLO Burn | Query returns 0.85 (> threshold of 0.1 = firing) |
-| LA Metro Passenger Info Display | Query returns 1200 (> threshold of 800 = firing) |
+| Tenant Beta Passenger Info Display | Query returns 1200 (> threshold of 800 = firing) |
 
 In a real deployment, these queries would be looking at actual Prometheus metrics, Loki logs, or Tempo traces — but for the demo, they're hard-coded so they fire reliably.
 
@@ -32,8 +32,8 @@ After the wait window:
 
 | Group | Members |
 |---|---|
-| SP Trans / Vehicle Telemetry / critical | 3 alerts (Feed Stopped, API Error Rate, SLO Burn) |
-| LA Metro / Passenger Info Display / warning | 1 alert (Latency) |
+| Tenant Alpha / Vehicle Telemetry / critical | 3 alerts (Feed Stopped, API Error Rate, SLO Burn) |
+| Tenant Beta / Passenger Info Display / warning | 1 alert (Latency) |
 
 Two groups → two outbound emails.
 
@@ -41,13 +41,13 @@ Two groups → two outbound emails.
 
 Each group becomes one email to Salesforce. The subject and body are rendered from the templates we configured.
 
-**SP Trans email:**
+**Tenant Alpha email:**
 
 ```
-Subject: [FIRING] SP Trans | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes
+Subject: [FIRING] Tenant Alpha | Vehicle Telemetry | critical | Vehicle telemetry ingest pipeline has not received messages in 5 minutes
 
 Body:
-Customer: SP Trans
+Customer: Tenant Alpha
 Service: Vehicle Telemetry
 Severity: critical
 Environment: production
@@ -59,34 +59,34 @@ Alerts firing: 3
 Alert: VehicleTelemetryFeedStopped
 Summary: Vehicle telemetry ingest pipeline has not received messages in 5 minutes
 Metric value: 0 messages/sec (expected >50/sec)
-Dashboard: https://your-stack.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry
-Runbook: https://docs.cleverdevices.com/runbooks/vehicle-telemetry-feed
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry/tenant-alpha-telemetry
+Runbook: https://docs.example.com/runbooks/vehicle-telemetry-feed
 Recommended action: Check Kafka consumer lag and verify on-bus device connectivity
 
 Alert: VehicleTelemetryAPIErrorRate
 Summary: Vehicle Telemetry API error rate is 18% (threshold 5%)
 Metric value: 18% errors over 5m window
-Dashboard: https://your-stack.grafana.net/d/clever-vt/sp-trans-vehicle-telemetry
-Runbook: https://docs.cleverdevices.com/runbooks/api-error-rate
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry/tenant-alpha-telemetry
+Runbook: https://docs.example.com/runbooks/api-error-rate
 Recommended action: Inspect upstream auth service; consider restarting telemetry-api deployment
 
 Alert: VehicleTelemetryLatencySLOBurn
 Summary: Vehicle Telemetry SLO error budget burning at 8.5x rate
 Metric value: p95 latency 2.4s (SLO target 500ms)
-Dashboard: https://your-stack.grafana.net/d/clever-vt-slo/sp-trans-vehicle-telemetry-slo
-Runbook: https://docs.cleverdevices.com/runbooks/slo-burn
+Dashboard: https://your-stack.grafana.net/d/tenant-alpha-telemetry-slo/tenant-alpha-telemetry-slo
+Runbook: https://docs.example.com/runbooks/slo-burn
 Recommended action: Likely correlated with elevated API error rate - investigate together
 
 --- END ---
 ```
 
-**LA Metro email:**
+**Tenant Beta email:**
 
 ```
-Subject: [FIRING] LA Metro | Passenger Info Display | warning | Passenger Info Display API p95 latency exceeds 800ms
+Subject: [FIRING] Tenant Beta | Passenger Info Display | warning | Passenger Info Display API p95 latency exceeds 800ms
 
 Body:
-Customer: LA Metro
+Customer: Tenant Beta
 Service: Passenger Info Display
 Severity: warning
 Environment: production
@@ -98,8 +98,8 @@ Alerts firing: 1
 Alert: PassengerInfoDisplayLatency
 Summary: Passenger Info Display API p95 latency exceeds 800ms
 Metric value: p95 = 1.2s over last 10m
-Dashboard: https://your-stack.grafana.net/d/clever-pid/la-metro-pid
-Runbook: https://docs.cleverdevices.com/runbooks/pid-latency
+Dashboard: https://your-stack.grafana.net/d/tenant-beta-portal/tenant-beta-portal
+Runbook: https://docs.example.com/runbooks/pid-latency
 Recommended action: Check CDN cache hit rate and origin response time
 
 --- END ---
@@ -110,8 +110,8 @@ Recommended action: Check CDN cache hit rate and origin response time
 Salesforce receives each email and creates a Case. The default Priority is whatever your routing address default is (typically Medium).
 
 At this point:
-- **Case A**: SP Trans / Vehicle Telemetry / critical — Priority = Medium (default)
-- **Case B**: LA Metro / Passenger Info Display / warning — Priority = Medium (default)
+- **Case A**: Tenant Alpha / Vehicle Telemetry / critical — Priority = Medium (default)
+- **Case B**: Tenant Beta / Passenger Info Display / warning — Priority = Medium (default)
 
 ### Step 5 — The Flow sets Priority based on severity
 
@@ -124,8 +124,8 @@ The instant the Case is created, the Flow runs. It checks the Subject:
 
 Final state:
 
-- **Case A**: SP Trans / Vehicle Telemetry / critical — Priority = **High** ✅
-- **Case B**: LA Metro / Passenger Info Display / warning — Priority = **Medium** ✅
+- **Case A**: Tenant Alpha / Vehicle Telemetry / critical — Priority = **High** ✅
+- **Case B**: Tenant Beta / Passenger Info Display / warning — Priority = **Medium** ✅
 
 ### Step 6 — Existing Salesforce routing takes over
 
@@ -135,16 +135,16 @@ From this point forward, the Cases look like any other email-originated Case. Yo
 
 When walking a stakeholder through the demo, hit these in order:
 
-1. **Show the firing alerts in Grafana** — point at the 4 rules in the Clever Devices folder, all in "Firing" state. Highlight that two of them are critical (SP Trans) and one is warning (LA Metro).
+1. **Show the firing alerts in Grafana** — point at the 4 rules in the Acme Corp folder, all in "Firing" state. Highlight that two of them are critical (Tenant Alpha) and one is warning (Tenant Beta).
 
-2. **Show the Salesforce queue** — two new Cases, not four. *"This is the grouping in action. Three SP Trans alerts collapsed into one Case. No duplicates."*
+2. **Show the Salesforce queue** — two new Cases, not four. *"This is the grouping in action. Three Tenant Alpha alerts collapsed into one Case. No duplicates."*
 
-3. **Open the SP Trans Case** — show:
-   - The subject line: `[FIRING] SP Trans | Vehicle Telemetry | critical | ...`
+3. **Open the Tenant Alpha Case** — show:
+   - The subject line: `[FIRING] Tenant Alpha | Vehicle Telemetry | critical | ...`
    - The Priority is **High** — *"Salesforce parsed the severity out of the subject and set Priority via a Flow we added. Your existing prioritization workflow."*
    - The Description with dashboard, runbook, and recommended action — *"Each Case carries enough context for the TAC engineer to start work immediately."*
 
-4. **Open the LA Metro Case** — show:
+4. **Open the Tenant Beta Case** — show:
    - Subject contains `| warning |`
    - Priority is **Medium** — *"Different severity, different Priority. The Salesforce side gets to decide how to prioritize — Grafana just provides the signal."*
 

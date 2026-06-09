@@ -1,6 +1,6 @@
 # Customization — Adapting This for Your Real Customers and Services
 
-The demo uses fictional customers (SP Trans, LA Metro) and a fictional service (Vehicle Telemetry, Passenger Info Display). When you're ready to use this in production, you'll customize:
+The demo uses fictional customers (Tenant Alpha, Tenant Beta) and a fictional service (Vehicle Telemetry, Passenger Info Display). When you're ready to use this in production, you'll customize:
 
 1. **The alert rules** — your real customers, services, and metric thresholds
 2. **The annotations** — your real dashboard URLs, runbook URLs, and recommended actions
@@ -17,7 +17,7 @@ In each alert rule, update the `labels`:
 
 ```yaml
 labels:
-  customer: "SP Trans"          # → "Real Customer Name"
+  customer: "Tenant Alpha"          # → "Real Customer Name"
   service: "Vehicle Telemetry"  # → "Real Service Name"
   severity: "critical"          # keep as critical or warning
   environment: "production"     # or staging, dev, etc.
@@ -37,7 +37,7 @@ In each alert rule's `annotations`:
 ```yaml
 annotations:
   dashboard_url: "https://your-stack.grafana.net/d/<real-dashboard-uid>/<dashboard-slug>"
-  runbook_url: "https://docs.cleverdevices.com/runbooks/<real-runbook>"
+  runbook_url: "https://docs.example.com/runbooks/<real-runbook>"
   recommended_action: "First step the TAC engineer should take"
 ```
 

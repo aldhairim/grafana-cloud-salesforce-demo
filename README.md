@@ -1,6 +1,6 @@
-# Clever Devices — Grafana Cloud + Salesforce Email-to-Case Demo
+# Acme Corp — Grafana Cloud + Salesforce Email-to-Case Demo
 
-This repository documents and provides the artifacts to recreate a working demo that integrates **Grafana Cloud alerting** with **Salesforce Email-to-Case**, designed for Clever Devices' Technical Assistance Center (TAC).
+This repository documents and provides the artifacts to recreate a working demo that integrates **Grafana Cloud alerting** with **Salesforce Email-to-Case**, designed for Acme Corp' Technical Assistance Center (TAC).
 
 ## What it does
 
@@ -30,7 +30,7 @@ No Salesforce APIs. No webhooks. No middleware. Same email pattern you already u
 ## Repository structure
 
 ```
-clever-devices-grafana-salesforce/
+grafana-cloud-salesforce-demo/
 ├── README.md                          ← you are here
 ├── docs/
 │   ├── 01-overview.md                 The customer problem and why this design
@@ -87,16 +87,16 @@ Total: **~30 minutes** from zero to a working demo.
 
 4. **Respects existing Salesforce investment.** Your routing rules, assignment workflows, case classification, escalation paths, and communication templates all continue to work unchanged.
 
-5. **Application-focused alerts.** Not just "server down" — "vehicle telemetry feed stopped processing for SP Trans."
+5. **Application-focused alerts.** Not just "server down" — "vehicle telemetry feed stopped processing for Tenant Alpha."
 
 ## Demo scenario at a glance
 
-The demo simulates a multi-symptom incident on SP Trans's Vehicle Telemetry service plus a separate latency issue on LA Metro's Passenger Info Display. The expected outcome in Salesforce:
+The demo simulates a multi-symptom incident on Tenant Alpha's Vehicle Telemetry service plus a separate latency issue on Tenant Beta's Passenger Info Display. The expected outcome in Salesforce:
 
 | Case | Customer | Service | Severity | Grouped alerts | Priority |
 |---|---|---|---|---|---|
-| Case A | SP Trans | Vehicle Telemetry | critical | 3 | **High** |
-| Case B | LA Metro | Passenger Info Display | warning | 1 | **Medium** |
+| Case A | Tenant Alpha | Vehicle Telemetry | critical | 3 | **High** |
+| Case B | Tenant Beta | Passenger Info Display | warning | 1 | **Medium** |
 
 **Two cases, not four.** Same customer + service + severity get bundled. Severity drives Priority via a small Salesforce Flow.
 

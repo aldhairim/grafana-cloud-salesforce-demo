@@ -20,7 +20,7 @@ Under your existing default notification policy, you add a **nested child policy
 
 ### Grouping by customer + service + severity
 
-If a Vehicle Telemetry incident causes multiple symptoms (feed stopped, API errors, latency spike), they all share `customer=SP Trans`, `service=Vehicle Telemetry`, `severity=critical` — so they collapse into a single Salesforce case. Your TAC engineer sees one case with all the related signal, not three separate cases for the same incident.
+If a Vehicle Telemetry incident causes multiple symptoms (feed stopped, API errors, latency spike), they all share `customer=Tenant Alpha`, `service=Vehicle Telemetry`, `severity=critical` — so they collapse into a single Salesforce case. Your TAC engineer sees one case with all the related signal, not three separate cases for the same incident.
 
 ### Repeat interval = 24 hours
 
